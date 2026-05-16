@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coorg Coffee</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      min-height:100vh;
+      overflow:hidden;
+      background:
+      linear-gradient(
+      135deg,
+      #f5ead9,
+      #e6d2b5,
+      #b57b52,
+      #6b3f2a
+      );
+      position:relative;
+      color:#3b2417;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    /* Animated background glow */
+    body::before{
+      content:"";
+      position:absolute;
+      width:200%;
+      height:200%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), transparent 25%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.15), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,0.18), transparent 20%);
+      animation:moveBg 12s linear infinite;
+      z-index:0;
+    }
+
+    @keyframes moveBg{
+      0%{
+        transform:translate(0,0);
+      }
+      50%{
+        transform:translate(-5%,-5%);
+      }
+      100%{
+        transform:translate(0,0);
+      }
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      max-width:850px;
+      width:100%;
+      padding:55px 40px;
+      background:rgba(255,255,255,0.18);
+      border:1px solid rgba(255,255,255,0.3);
+      border-radius:30px;
+      backdrop-filter:blur(14px);
+      box-shadow:0 12px 40px rgba(59,36,23,0.25);
+      animation:fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* Logo Section */
+    .logo-section{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:25px;
+      animation:float 3s ease-in-out infinite;
+    }
+
+    .logo-section img{
+      width:240px;
+      max-width:100%;
+      border-radius:20px;
+      filter:drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+      transition:0.4s ease;
+      background:#fff8f0;
+      padding:10px;
+    }
+
+    .logo-section img:hover{
+      transform:scale(1.05);
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-12px);
+      }
+    }
+
+    h1{
+      font-size:4rem;
+      font-weight:700;
+      margin-bottom:18px;
+      line-height:1.2;
+      color:#4b2e1f;
+    }
+
+    h1 span{
+      color:#8d4e2f;
+    }
+
+    p{
+      font-size:1.15rem;
+      line-height:1.9;
+      color:#4d382d;
+      margin-bottom:32px;
+    }
+
+    .tagline{
+      display:inline-block;
+      padding:14px 28px;
+      border-radius:40px;
+      background:linear-gradient(135deg,#6b3f2a,#9b5d3d);
+      color:#fff;
+      border:none;
+      font-size:1rem;
+      font-weight:600;
+      letter-spacing:0.5px;
+      animation:pulse 2s infinite;
+      box-shadow:0 8px 20px rgba(107,63,42,0.25);
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.05);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* Floating coffee beans */
+    .bean{
+      position:absolute;
+      width:22px;
+      height:30px;
+      background:#5c3926;
+      border-radius:50%;
+      opacity:0.18;
+      animation:fall linear infinite;
+    }
+
+    .bean::before{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:5px;
+      width:2px;
+      height:20px;
+      background:#c89b6d;
+      transform:translateX(-50%);
+    }
+
+    .bean:nth-child(1){
+      left:10%;
+      animation-duration:8s;
+      animation-delay:0s;
+    }
+
+    .bean:nth-child(2){
+      left:30%;
+      animation-duration:10s;
+      animation-delay:2s;
+    }
+
+    .bean:nth-child(3){
+      left:50%;
+      animation-duration:9s;
+      animation-delay:1s;
+    }
+
+    .bean:nth-child(4){
+      left:70%;
+      animation-duration:11s;
+      animation-delay:3s;
+    }
+
+    .bean:nth-child(5){
+      left:90%;
+      animation-duration:7s;
+      animation-delay:1s;
+    }
+
+    @keyframes fall{
+      from{
+        transform:translateY(-100px) rotate(0deg);
+      }
+      to{
+        transform:translateY(110vh) rotate(360deg);
+      }
+    }
+
+    footer{
+      margin-top:35px;
+      font-size:0.95rem;
+      color:#5f4332;
+      font-weight:500;
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+
+      .container{
+        padding:40px 25px;
+      }
+
+      h1{
+        font-size:2.8rem;
+      }
+
+      p{
+        font-size:1rem;
+      }
+
+      .logo-section img{
+        width:180px;
+      }
+    }
+
+    @media(max-width:480px){
+
+      h1{
+        font-size:2.2rem;
+      }
+
+      .tagline{
+        font-size:0.9rem;
+        padding:12px 20px;
+      }
+
+      p{
+        line-height:1.7;
+      }
+
+      .logo-section img{
+        width:145px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating coffee beans -->
+  <div class="bean"></div>
+  <div class="bean"></div>
+  <div class="bean"></div>
+  <div class="bean"></div>
+  <div class="bean"></div>
+
+  <div class="container">
+
+    <!-- Logo -->
+    <div class="logo-section">
+      <img src="./assets/media/logo/logo.png" alt="Coorg Coffee Logo">
+    </div>
+
+    <h1>
+      Freshness of <span>Coorg</span>
+    </h1>
+
+    <p>
+      Discover authentic flavors from the hills of Coorg.
+      Premium coffee powder, handcrafted wines, and aromatic spices
+      curated directly from nature’s paradise.
+    </p>
+
+    <div class="tagline">
+      Website Launching Soon
+    </div>
+
+    <footer>
+      © 2026 Coorg Coffee • Wine • Spices • Coffee
+    </footer>
+
+  </div>
+
+</body>
+</html>
